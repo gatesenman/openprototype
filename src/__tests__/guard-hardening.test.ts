@@ -44,4 +44,12 @@ describe('openprototype leftover guards', () => {
     expect(css).not.toContain('--font-family: Source Sans 3;')
   })
 
+  it('does not let a design-system name close the generated CSS comment', () => {
+    const css = tokensToCss(ds({ name: 'Foo */ hack { color: red }' }))
+    expect(css).not.toMatch(/Foo \*\/ /)
+    // the declaration block must still start after a well-formed comment
+    expect(css.startsWith(':root {')).toBe(true)
+    expect(css).toContain('--font-family:')
+  })
+
 })
