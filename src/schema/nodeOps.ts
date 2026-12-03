@@ -96,5 +96,6 @@ export function reorder(frame: Frame, nodeId: string, dir: string): Frame {
   else if (dir === "back") nodes.unshift(node);
   else if (dir === "forward") nodes.splice(Math.min(nodes.length, idx + 1), 0, node);
   else if (dir === "backward") nodes.splice(Math.max(0, idx - 1), 0, node);
+  else nodes.splice(idx, 0, node); // unknown direction: do not drop the node
   return { ...frame, nodes };
 }

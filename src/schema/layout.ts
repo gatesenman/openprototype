@@ -23,7 +23,10 @@ export function applyAutoLayout(node: Node): Node {
   if (!layout || layout.mode === "none" || !node.children || node.children.length === 0) {
     return node;
   }
-  const { gap, padding, align, mode } = layout;
+  const gap = layout.gap ?? DEFAULT_AUTOLAYOUT.gap;
+  const padding = { ...DEFAULT_AUTOLAYOUT.padding, ...(layout.padding ?? {}) };
+  const align = layout.align ?? DEFAULT_AUTOLAYOUT.align;
+  const mode = layout.mode;
   const kids = node.children;
   const vertical = mode === "vertical";
 
