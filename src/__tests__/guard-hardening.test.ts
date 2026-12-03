@@ -67,4 +67,19 @@ describe('openprototype leftover guards', () => {
     expect(out.nodes).toHaveLength(3)
   })
 
+  it('falls back to default padding when auto-layout padding is missing', () => {
+    const child = node({ id: 'child', width: 80, height: 30 })
+    const container = node({
+      id: 'box',
+      width: 10,
+      height: 10,
+      children: [child],
+      layout: { mode: 'vertical', gap: 8, align: 'start' } as Node['layout'],
+    })
+    const out = applyAutoLayout(container)
+    expect(Number.isFinite(out.height)).toBe(true)
+    expect(out.children![0].y).toBe(DEFAULT_AUTOLAYOUT.padding.top)
+    expect(out.children![0].x).toBe(DEFAULT_AUTOLAYOUT.padding.left)
+    expect(out.height).toBe(DEFAULT_AUTOLAYOUT.padding.top + 30 + DEFAULT_AUTOLAYOUT.padding.bottom)
+  })
 })
