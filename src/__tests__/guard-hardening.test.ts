@@ -38,4 +38,10 @@ describe('openprototype leftover guards', () => {
     expect(contrastRatio('#000', '#FFF')).toEqual(contrastRatio('#000000', '#FFFFFF'))
   })
 
+  it('quotes font-family values that contain spaces', () => {
+    const css = tokensToCss(ds({ family: 'Source Sans 3' }))
+    expect(css).toContain('--font-family: "Source Sans 3";')
+    expect(css).not.toContain('--font-family: Source Sans 3;')
+  })
+
 })
