@@ -1,4 +1,4 @@
-import { DesignSystem } from "@/schema/types";
+import type { DesignSystem } from "@/schema/types";
 
 export interface AuditFinding {
   level: "ok" | "warn" | "error";
@@ -6,10 +6,21 @@ export interface AuditFinding {
 }
 
 /** Relative luminance (WCAG) of a hex color. */
+function expandHex(hex: string): string | null {
+  const s = hex.trim();
+  const short = s.match(/^#?([0-9a-f]{3})$/i);
+  if (short) {
+    const [r, g, b] = short[1];
+    return `${r}${r}${g}${g}${b}${b}`;
+  }
+  const full = s.match(/^#?([0-9a-f]{6})$/i);
+  return full ? full[1] : null;
+}
+
 function luminance(hex: string): number | null {
-  const m = hex.trim().match(/^#?([0-9a-f]{6})$/i);
+  const m = expandHex(hex);
   if (!m) return null;
-  const int = parseInt(m[1], 16);
+  const int = parseInt(m, 16);
   const srgb = [(int >> 16) & 255, (int >> 8) & 255, int & 255].map((c) => {
     const v = c / 255;
     return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
