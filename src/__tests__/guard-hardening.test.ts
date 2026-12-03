@@ -52,4 +52,19 @@ describe('openprototype leftover guards', () => {
     expect(css).toContain('--font-family:')
   })
 
+  it('keeps a node in place when reorder is called with an unknown direction', () => {
+    const frame: Frame = {
+      id: 'f1',
+      name: 'Frame',
+      x: 0,
+      y: 0,
+      width: 400,
+      height: 300,
+      nodes: [node({ id: 'a' }), node({ id: 'b' }), node({ id: 'c' })],
+    }
+    const out = reorder(frame, 'b', 'sideways')
+    expect(out.nodes.map((n) => n.id)).toEqual(['a', 'b', 'c'])
+    expect(out.nodes).toHaveLength(3)
+  })
+
 })
